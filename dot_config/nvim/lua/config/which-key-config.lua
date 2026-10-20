@@ -14,6 +14,7 @@ require("which-key").setup({
       { "<leader>d", group = "Debug / Diffview" },
       { "<leader>dv", group = "Diffview" },
       { "<leader>t", group = "Tests" },
+      { "<leader>m", group = "Markdown" },
 
       -- LSP Groups
       { "<leader>c", group = "Code (LSP)" },

@@ -32,8 +32,8 @@
 │  ├─ css: Símbolos        └─ xl: Location list   EXPLORADOR           │
 │  └─ cf:  Formatear                              └─ e: nvim-tree      │
 │                                                                      │
-│  DEBUG (d)               TESTS (t)                                   │
-│  ├─ db: Breakpoint       ├─ tt: Test cercano                         │
+│  DEBUG (d)               TESTS (t)              MARKDOWN (m)         │
+│  ├─ db: Breakpoint       ├─ tt: Test cercano    └─ mp: Preview       │
 │  ├─ dc: Iniciar/seguir   ├─ tf: Tests archivo                        │
 │  ├─ dn: Siguiente línea  ├─ ta: Todos                                │
 │  ├─ di/do: Entrar/salir  ├─ td: Depurar test                         │

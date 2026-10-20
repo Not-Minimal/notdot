@@ -15,6 +15,7 @@
 - [Diagnósticos](#-diagnósticos)
 - [Depuración (DAP)](#-depuración-dap)
 - [Tests (neotest)](#-tests-neotest)
+- [Markdown](#-markdown)
 - [Autocompletado e IA](#-autocompletado-e-ia)
 - [Formato](#-formato)
 - [Dashboard](#-dashboard)
@@ -345,6 +346,16 @@ Para Go usa neotest-golang con **gotestsum** (instalado por Mason). Los resultad
 | `<leader>ts` | Resumen (árbol de tests) |
 | `<leader>to` | Ver el output del test |
 | `<leader>tO` | Panel de output |
+
+---
+
+## 📝 Markdown
+
+render-markdown.nvim muestra títulos, tablas, checkboxes y bloques de código renderizados en el mismo buffer. La línea del cursor y el modo insert muestran el texto crudo.
+
+| Comando | Descripción |
+|---------|-------------|
+| `<leader>mp` | Activar / desactivar el preview |
 
 ---
 

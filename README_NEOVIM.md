@@ -78,6 +78,7 @@ dot_config/nvim/
     ├── dap-config.lua          # Depurador (nvim-dap + dap-ui + delve) <leader>d
     ├── neotest-config.lua      # Tests (neotest-golang + gotestsum) <leader>t
     ├── highlight-colors-config.lua # Colores hex/rgb en línea
+    ├── render-markdown-config.lua  # Preview de markdown en el buffer <leader>mp
     ├── lazydev-config.lua      # API de Neovim para lua_ls
     ├── blink-config.lua        # Autocompletado
     ├── supermaven-config.lua   # Sugerencias con IA
@@ -140,6 +141,7 @@ Gestionados con `vim.pack` (nativo de Neovim 0.12), sin lazy.nvim.
 - **noice.nvim** + **nvim-notify** - Cmdline y notificaciones
 - **nvim-web-devicons** - Iconos
 - **nvim-highlight-colors** - Colores hex/rgb en línea
+- **render-markdown.nvim** - Preview de markdown en el buffer
 
 ### Otros
 - **herdr-nvim**, **vim-wakatime**, **plenary.nvim**, **nui.nvim**

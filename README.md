@@ -117,6 +117,11 @@ gd             → Ir a definición
 <leader>tf     → Correr los tests del archivo
 ```
 
+### Markdown
+```
+<leader>mp     → Preview en el buffer (on/off)
+```
+
 ### Edición (mini.ai, mini.surround, treesitter)
 ```
 daf / cif      → Borrar función / cambiar su contenido
@@ -168,6 +173,7 @@ Lista completa en el **[CHEATSHEET](./CHEATSHEET.md)**.
 - [noice.nvim](https://github.com/folke/noice.nvim) + [nvim-notify](https://github.com/rcarriga/nvim-notify) - Cmdline y notificaciones
 - [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) - Iconos
 - [nvim-highlight-colors](https://github.com/brenoprata10/nvim-highlight-colors) - Colores hex/rgb en línea
+- [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) - Preview de markdown en el buffer
 
 **Otros**
 - [herdr-nvim](https://github.com/ChmaraX/herdr-nvim), [vim-wakatime](https://github.com/wakatime/vim-wakatime), [plenary.nvim](https://github.com/nvim-lua/plenary.nvim), [nui.nvim](https://github.com/MunifTanjim/nui.nvim)

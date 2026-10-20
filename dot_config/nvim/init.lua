@@ -140,6 +140,7 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-neotest/nvim-nio" },
 	{ src = "https://github.com/nvim-neotest/neotest" },
 	{ src = "https://github.com/fredrikaverpil/neotest-golang" },
+	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 })
 
 -- ==============================================================================
@@ -218,3 +219,4 @@ require("config.highlight-colors-config")
 require("config.dap-config")
 require("config.neotest-config")
 require("config.fff-config")
+require("config.render-markdown-config")
