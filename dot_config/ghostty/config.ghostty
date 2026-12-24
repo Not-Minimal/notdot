@@ -25,6 +25,8 @@ cursor-style-blink = true
 # Efectos de pulso al cambiar de modo en vim (combinables con una estela):
 #   ripple_cursor.glsl, sonic_boom_cursor.glsl, rectangle_boom_cursor.glsl
 # Ojo: con cursor bar, los de pulso requieren `custom-shader-animation = always`.
+# Franja animada en la línea actual (antes que la estela, para que la estela quede encima)
+custom-shader = shaders/current_line.glsl
 custom-shader = shaders/cursor_warp.glsl
 
 # --- Quick Terminal (desplegable) ---
