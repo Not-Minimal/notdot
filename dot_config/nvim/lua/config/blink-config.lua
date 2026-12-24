@@ -29,6 +29,12 @@ require("blink.cmp").setup({
         ghost_text = { enabled = true }, -- Opcional: te muestra el texto tenue
     },
 
+    -- 3. FIRMA DE FUNCIONES: muestra los parámetros mientras escribes `LpProblem(`
+    signature = {
+        enabled = true,
+        window = { show_documentation = true },
+    },
+
     sources = {
         default = { 'lazydev', 'lsp', 'path', 'snippets', 'buffer' },
         providers = {
@@ -38,6 +44,10 @@ require("blink.cmp").setup({
                 module = 'lazydev.integrations.blink',
                 score_offset = 100,
             },
+            -- El LSP (métodos, atributos, variables con tipo) va por delante de
+            -- snippets y palabras sueltas del buffer
+            snippets = { score_offset = -3 },
+            buffer = { score_offset = -5 },
         },
     },
 

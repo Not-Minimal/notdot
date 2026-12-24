@@ -5,6 +5,7 @@ local lint = require("lint")
 
 lint.linters_by_ft = {
 	go = { "golangcilint" },
+	-- Python: ruff corre como LSP (mason-lspconfig lo activa solo), no hace falta aquí
 }
 
 vim.api.nvim_create_autocmd({ "BufEnter", "BufWritePost", "InsertLeave" }, {

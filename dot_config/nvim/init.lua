@@ -160,6 +160,10 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-neotest/nvim-nio" },
 	{ src = "https://github.com/nvim-neotest/neotest" },
 	{ src = "https://github.com/fredrikaverpil/neotest-golang" },
+	-- Python
+	{ src = "https://github.com/mfussenegger/nvim-dap-python" },
+	{ src = "https://github.com/nvim-neotest/neotest-python" },
+	{ src = "https://github.com/linux-cultist/venv-selector.nvim" },
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
 	-- Jupyter notebooks (.ipynb)
 	{ src = "https://github.com/3rd/image.nvim" },
@@ -212,6 +216,8 @@ require("notify").setup({
 -- Noice setup
 require("noice").setup({
 	lsp = {
+		-- la firma de funciones la muestra blink.cmp; con las dos salían dos ventanas
+		signature = { enabled = false },
 		override = {
 			["vim.lsp.util.convert_input_to_markdown_lines"] = true,
 			["vim.lsp.util.stylize_markdown"] = true,
@@ -254,6 +260,7 @@ require("config.lint-config")
 require("config.highlight-colors-config")
 -- rust-config antes de dap/neotest: vim.g.rustaceanvim debe existir antes de cargar rustaceanvim
 require("config.rust-config")
+require("config.python-config")
 require("config.dap-config")
 require("config.neotest-config")
 require("config.fff-config")

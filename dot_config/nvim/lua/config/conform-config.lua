@@ -26,8 +26,6 @@ local conform = require("conform")
 
 -- Get paths to formatters
 local stylua_path = detect_formatter("stylua")
-local black_path = detect_formatter("black")
-local isort_path = detect_formatter("isort")
 local rustfmt_path = detect_formatter("rustfmt")
 
 conform.setup({
@@ -60,7 +58,8 @@ conform.setup({
 
 		-- Lenguajes específicos
 		lua = { "stylua" },
-		python = { "isort", "black" },
+		-- ruff (instalado con Mason): ordena imports y formatea, compatible con black
+		python = { "ruff_organize_imports", "ruff_format" },
 		rust = { "rustfmt" },
 		go = { "goimports", "gofumpt" },
 		html = { "prettier" },
@@ -81,16 +80,6 @@ conform.setup({
 		},
 		stylua = {
 			command = stylua_path,
-		},
-		black = {
-			command = black_path,
-			args = { "--quiet", "-" },
-			stdin = true,
-		},
-		isort = {
-			command = isort_path,
-			args = { "$FILENAME" },
-			stdin = false,
 		},
 		rustfmt = {
 			command = rustfmt_path,

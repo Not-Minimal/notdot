@@ -18,6 +18,8 @@ require("which-key").setup({
       { "<leader>j", group = "Jupyter" },
       { "<leader>b", group = "Buffers" },
       { "<leader>r", group = "Rust / Crates" },
+      { "<leader>p", group = "Python" },
+      { "<leader>pu", group = "uv (paquetes)" },
       { "<leader>q", group = "Session" },
 
       -- LSP Groups

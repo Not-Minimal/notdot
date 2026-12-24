@@ -158,7 +158,8 @@ local group = vim.api.nvim_create_augroup("jupyter-notebook", { clear = true })
 
 vim.api.nvim_create_autocmd("BufEnter", {
 	group = group,
-	pattern = "*.ipynb",
+	-- también en .py: celdas `# %%` ejecutadas con molten (como en PyCharm/VS Code)
+	pattern = { "*.ipynb", "*.py" },
 	callback = function(ev)
 		if vim.b[ev.buf].jupyter_keymaps then
 			return

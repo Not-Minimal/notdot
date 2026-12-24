@@ -11,6 +11,11 @@ neotest.setup({
 		}),
 		-- Rust: adapter de rustaceanvim (usa cargo-nextest si está instalado)
 		require("rustaceanvim.neotest"),
+		-- Python: pytest, con el Python del .venv del proyecto (lo detecta solo)
+		require("neotest-python")({
+			runner = "pytest",
+			dap = { justMyCode = false },
+		}),
 	},
 })
 

@@ -20,7 +20,8 @@ require("mason-lspconfig").setup({
 
 -- Non-LSP tools installed through Mason (formatters, linters, debuggers)
 -- codelldb: debugger de Rust (rustaceanvim lo detecta solo)
-local mason_tools = { "goimports", "gofumpt", "golangci-lint", "delve", "gotestsum", "codelldb" }
+-- debugpy: debugger de Python (nvim-dap-python); ruff: linter + formateador de Python
+local mason_tools = { "goimports", "gofumpt", "golangci-lint", "delve", "gotestsum", "codelldb", "debugpy", "ruff" }
 local registry = require("mason-registry")
 registry.refresh(function()
 	for _, name in ipairs(mason_tools) do
@@ -69,6 +70,11 @@ vim.lsp.document_color.enable(true, nil, { style = "■ " })
 
 -- Centralized LSP Attach handler
 local function on_lsp_attach(client, bufnr)
+	-- ruff solo da lint/fixes; el hover (K) lo da basedpyright
+	if client.name == "ruff" then
+		client.server_capabilities.hoverProvider = false
+	end
+
 	if client.server_capabilities.inlayHintProvider and vim.lsp.inlay_hint then
 		pcall(function() vim.lsp.inlay_hint.enable(true, { bufnr = bufnr }) end)
 	end
@@ -240,13 +246,48 @@ vim.lsp.config('jsonls', {
 
 -- Rust: rust-analyzer lo maneja rustaceanvim (config/rust-config.lua)
 
+-- Python del proyecto: .venv/venv en la raíz, o el venv activado en la shell.
+-- Sin esto basedpyright no ve los paquetes instalados (pulp, pandas...) y no autocompleta sus métodos.
+local function project_python(root)
+	-- sin raíz (archivo suelto, sin pyproject.toml ni .git): buscar en el cwd
+	root = root or vim.fn.getcwd()
+	for _, dir in ipairs({ ".venv", "venv", "env" }) do
+		local py = root .. "/" .. dir .. "/bin/python"
+		if vim.uv.fs_stat(py) then
+			return py
+		end
+	end
+	if vim.env.VIRTUAL_ENV then
+		return vim.env.VIRTUAL_ENV .. "/bin/python"
+	end
+end
+
 vim.lsp.config('basedpyright', {
 	capabilities = capabilities,
+	before_init = function(_, config)
+		local py = project_python(config.root_dir)
+		if py then
+			config.settings.python = vim.tbl_extend("force", config.settings.python or {}, { pythonPath = py })
+		end
+	end,
 	settings = {
+		python = {},
 		basedpyright = {
+			-- ruff ordena los imports
+			disableOrganizeImports = true,
 			analysis = {
 				typeCheckingMode = "standard",
 				diagnosticMode = "workspace",
+				autoSearchPaths = true,
+				autoImportCompletions = true,
+				-- infiere tipos leyendo el código de paquetes sin stubs (p. ej. pulp)
+				useLibraryCodeForTypes = true,
+				inlayHints = {
+					variableTypes = true,
+					callArgumentNames = true,
+					functionReturnTypes = true,
+					genericTypes = false,
+				},
 			},
 		},
 	},
