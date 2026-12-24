@@ -4,7 +4,8 @@
 # --- Apariencia ---
 theme = light:Everforest Light Med,dark:Everforest Dark Med
 window-theme = system
-font-family = font-fira-mono-nerd-font
+# Nombre real de la fuente (ver: ghostty +list-fonts); el del cask no sirve
+font-family = FiraMono Nerd Font Mono
 macos-icon = blueprint
 title = Kadev Studio
 window-padding-x = 8
@@ -29,8 +30,18 @@ custom-shader = shaders/cursor_warp.glsl
 # --- Quick Terminal (desplegable) ---
 quick-terminal-position = center
 quick-terminal-animation-duration = 0.2
+# Atajo global: abre/cierra la Quick Terminal desde cualquier app
+# (macOS pide permiso de Accesibilidad para Ghostty la primera vez)
+keybind = global:cmd+grave_accent=toggle_quick_terminal
 
 # --- Comportamiento ---
 bell-features = system,audio,border
 clipboard-read = allow
+# Al seleccionar texto se copia al portapapeles del sistema
+copy-on-select = clipboard
+# Option izquierda = Alt (atajos Alt en nvim/fish); la derecha sigue escribiendo ñ, @, etc.
+macos-option-as-alt = left
+# Reabre ventanas, pestañas y splits al reiniciar Ghostty
+window-save-state = always
+# Splits ya vienen por defecto: cmd+d / cmd+shift+d, cmd+alt+flechas, cmd+shift+enter (zoom)
 shell-integration = fish
