@@ -196,7 +196,7 @@ require("config.which-key-config")
 require("astrolsp").setup({
 	features = {
 		codelens = true,
-		inlay_hints = false,
+		inlay_hints = true,
 		inline_completion = true, -- aprovecha Neovim 0.12
 		linked_editing_range = true,
 		semantic_tokens = true,

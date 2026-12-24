@@ -60,10 +60,9 @@ capabilities = vim.tbl_deep_extend(
 	}
 )
 
--- Enable inlay hints safely if supported by Neovim version
-if vim.lsp.inlay_hint then
-	pcall(function() vim.lsp.inlay_hint.enable(true) end)
-end
+-- Inlay hints (tipos de variables, nombres de parámetros) en todos los buffers.
+-- Único sitio donde se activan (astrolsp también tiene inlay_hints = true)
+vim.lsp.inlay_hint.enable(true)
 
 -- LSP document colors (Tailwind classes, CSS) as an inline swatch, like nvim-highlight-colors
 vim.lsp.document_color.enable(true, nil, { style = "■ " })
@@ -73,10 +72,6 @@ local function on_lsp_attach(client, bufnr)
 	-- ruff solo da lint/fixes; el hover (K) lo da basedpyright
 	if client.name == "ruff" then
 		client.server_capabilities.hoverProvider = false
-	end
-
-	if client.server_capabilities.inlayHintProvider and vim.lsp.inlay_hint then
-		pcall(function() vim.lsp.inlay_hint.enable(true, { bufnr = bufnr }) end)
 	end
 
 	-- Keymaps for LSP actions organized by groups
@@ -111,8 +106,8 @@ local function on_lsp_attach(client, bufnr)
 
 	-- LSP Diagnostics Group
 	vim.keymap.set('n', '<leader>cdd', vim.diagnostic.open_float, { buffer = bufnr, silent = true, desc = "Line Diagnostics" })
-	vim.keymap.set('n', '<leader>cdn', vim.diagnostic.goto_next, { buffer = bufnr, silent = true, desc = "Next Diagnostic" })
-	vim.keymap.set('n', '<leader>cdp', vim.diagnostic.goto_prev, { buffer = bufnr, silent = true, desc = "Previous Diagnostic" })
+	vim.keymap.set('n', '<leader>cdn', function() vim.diagnostic.jump({ count = 1 }) end, { buffer = bufnr, silent = true, desc = "Next Diagnostic" })
+	vim.keymap.set('n', '<leader>cdp', function() vim.diagnostic.jump({ count = -1 }) end, { buffer = bufnr, silent = true, desc = "Previous Diagnostic" })
 	vim.keymap.set('n', '<leader>cdq', vim.diagnostic.setloclist, { buffer = bufnr, silent = true, desc = "Diagnostics Quickfix" })
 	
 	-- LSP Symbols Group (Handled mostly via telescope if you have it, but standard fallback)
@@ -132,6 +127,14 @@ vim.api.nvim_create_autocmd('LspAttach', {
 -- Optimized Diagnostic Configuration
 vim.diagnostic.config({
 	severity_sort = true,
+	-- al saltar a un diagnóstico (<leader>cdn/cdp, ]d/[d) mostrar su mensaje
+	jump = {
+		on_jump = function(diagnostic, bufnr)
+			if diagnostic then
+				vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+			end
+		end,
+	},
 	update_in_insert = false,
 	float = {
 		border = 'rounded',
