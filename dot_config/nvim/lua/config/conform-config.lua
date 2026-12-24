@@ -24,6 +24,10 @@ end
 
 local conform = require("conform")
 
+local function ipynb_as_py(filename)
+	return (filename:gsub("%.ipynb$", ".py"))
+end
+
 -- Get paths to formatters
 local stylua_path = detect_formatter("stylua")
 local rustfmt_path = detect_formatter("rustfmt")
@@ -76,6 +80,28 @@ conform.setup({
 		biome = {
 			condition = function(_, ctx)
 				return vim.fs.find({ "biome.json", "biome.jsonc" }, { path = ctx.dirname, upward = true })[1] ~= nil
+			end,
+		},
+		-- Los .ipynb abiertos con jupytext son Python en el buffer, pero ruff decide
+		-- por la extensión de --stdin-filename y espera JSON: le pasamos un nombre .py
+		ruff_format = {
+			args = function(_, ctx)
+				return { "format", "--force-exclude", "--stdin-filename", ipynb_as_py(ctx.filename), "-" }
+			end,
+		},
+		ruff_organize_imports = {
+			args = function(_, ctx)
+				return {
+					"check",
+					"--fix",
+					"--force-exclude",
+					"--select=I001",
+					"--exit-zero",
+					"--no-cache",
+					"--stdin-filename",
+					ipynb_as_py(ctx.filename),
+					"-",
+				}
 			end,
 		},
 		stylua = {
