@@ -57,6 +57,9 @@ brew "prettier"        # HTML/Markdown
 # Gestión Universal de Runtimes y Aislamiento (Reemplazo de nvm/pyenv/etc.)
 # ------------------------------------------------------------------------------
 brew "mise"            # Orquestador único de Node, Python, Go, Rust y pnpm
+brew "rustup"          # Toolchain de Rust (rustc, cargo, clippy, rustfmt, rust-analyzer)
+brew "bacon"           # cargo check/clippy/test en segundo plano al guardar
+brew "cargo-nextest"   # Runner de tests de Rust más rápido (lo usa neotest)
 brew "pipx"            # Ejecución de utilidades Python en entornos aislados
 
 # ------------------------------------------------------------------------------
