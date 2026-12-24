@@ -1,5 +1,6 @@
 -- Neotest Configuration (test runner)
 -- Go tests through neotest-golang, using gotestsum (installed by Mason)
+-- Rust tests through rustaceanvim's adapter
 
 local neotest = require("neotest")
 
@@ -8,6 +9,8 @@ neotest.setup({
 		require("neotest-golang")({
 			runner = "gotestsum",
 		}),
+		-- Rust: adapter de rustaceanvim (usa cargo-nextest si está instalado)
+		require("rustaceanvim.neotest"),
 	},
 })
 

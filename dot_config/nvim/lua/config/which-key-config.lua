@@ -17,6 +17,8 @@ require("which-key").setup({
       { "<leader>m", group = "Markdown" },
       { "<leader>j", group = "Jupyter" },
       { "<leader>b", group = "Buffers" },
+      { "<leader>r", group = "Rust / Crates" },
+      { "<leader>q", group = "Session" },
 
       -- LSP Groups
       { "<leader>c", group = "Code (LSP)" },

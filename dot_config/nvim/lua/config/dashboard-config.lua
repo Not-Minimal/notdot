@@ -33,7 +33,7 @@ local buttons = {
 	dashboard.button("c", "   Config", "<cmd>lua require('fff').find_files_in_dir(vim.fn.stdpath('config'))<CR>"),
 	dashboard.button("l", "   LSP Info", "<cmd>LspInfo<CR>"),
 	dashboard.button("m", "   Update Plugins", "<cmd>lua vim.pack.update()<CR>"),
-	dashboard.button("t", "   Restore Session", "<cmd>source ~/.config/nvim/session.vim<CR>"),
+	dashboard.button("t", "   Restore Session", "<cmd>lua require('persistence').load()<CR>"),
 	dashboard.button("q", "   Quit Neovim", "<cmd>qa<CR>"),
 }
 

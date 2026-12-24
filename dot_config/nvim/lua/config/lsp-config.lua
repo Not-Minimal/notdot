@@ -5,7 +5,6 @@ require("mason-lspconfig").setup({
 	ensure_installed = {
 		"lua_ls",
 		"basedpyright",
-		"rust_analyzer",
 		"gopls",
 		"vtsls",
 		"eslint",
@@ -20,7 +19,8 @@ require("mason-lspconfig").setup({
 })
 
 -- Non-LSP tools installed through Mason (formatters, linters, debuggers)
-local mason_tools = { "goimports", "gofumpt", "golangci-lint", "delve", "gotestsum" }
+-- codelldb: debugger de Rust (rustaceanvim lo detecta solo)
+local mason_tools = { "goimports", "gofumpt", "golangci-lint", "delve", "gotestsum", "codelldb" }
 local registry = require("mason-registry")
 registry.refresh(function()
 	for _, name in ipairs(mason_tools) do
@@ -238,32 +238,7 @@ vim.lsp.config('jsonls', {
 	},
 })
 
-vim.lsp.config('rust_analyzer', {
-	capabilities = capabilities,
-	settings = {
-		['rust-analyzer'] = {
-			assist = {
-				importGranularity = "module",
-				importPrefix = "crate",
-			},
-			cargo = {
-				buildScripts = {
-					enable = true,
-				},
-			},
-			procMacro = {
-				enable = true,
-			},
-			inlayHints = {
-				enable = true,
-				chainingHints = true,
-				parameterHints = true,
-				typeHints = true,
-				hideNamedConstructorHints = false,
-			},
-		},
-	},
-})
+-- Rust: rust-analyzer lo maneja rustaceanvim (config/rust-config.lua)
 
 vim.lsp.config('basedpyright', {
 	capabilities = capabilities,

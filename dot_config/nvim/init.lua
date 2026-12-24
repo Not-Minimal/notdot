@@ -165,6 +165,14 @@ vim.pack.add({
 	{ src = "https://github.com/3rd/image.nvim" },
 	{ src = "https://github.com/GCBallesteros/jupytext.nvim" },
 	{ src = "https://github.com/benlubas/molten-nvim" },
+	-- Rust
+	{ src = "https://github.com/mrcjkb/rustaceanvim" },
+	{ src = "https://github.com/saecki/crates.nvim" },
+	-- Edición y navegación
+	{ src = "https://github.com/folke/flash.nvim" },
+	{ src = "https://github.com/MagicDuck/grug-far.nvim" },
+	{ src = "https://github.com/folke/todo-comments.nvim" },
+	{ src = "https://github.com/folke/persistence.nvim" },
 })
 
 -- ==============================================================================
@@ -244,8 +252,11 @@ require("config.mini-config")
 require("config.trouble-config")
 require("config.lint-config")
 require("config.highlight-colors-config")
+-- rust-config antes de dap/neotest: vim.g.rustaceanvim debe existir antes de cargar rustaceanvim
+require("config.rust-config")
 require("config.dap-config")
 require("config.neotest-config")
 require("config.fff-config")
 require("config.render-markdown-config")
 require("config.jupyter-config")
+require("config.editing-config")
