@@ -17,7 +17,6 @@ vim.o.number = true
 vim.opt.relativenumber = true
 vim.o.smartindent = true
 
-vim.o.background = "dark"
 vim.o.backup = false
 vim.o.expandtab = true
 vim.o.hlsearch = true
@@ -33,6 +32,11 @@ vim.o.tabstop = 2
 vim.o.termguicolors = true
 vim.o.updatetime = 100
 vim.o.winborder = "rounded"
+-- Barras simétricas: tabline (buffers) arriba y statusline global abajo,
+-- sin la línea de comandos vacía debajo (noice muestra el cmdline en popup)
+vim.o.showtabline = 2
+vim.o.laststatus = 3
+vim.o.cmdheight = 0
 vim.opt.title = true
 vim.opt.autoindent = true
 vim.opt.smartindent = true
@@ -48,7 +52,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 	group = vim.api.nvim_create_augroup("kickstart-highlight-yank", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank()
+		vim.hl.hl_op()
 	end,
 })
 
@@ -82,6 +86,13 @@ vim.keymap.set("n", "<C-h>", "<C-w>h", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-j>", "<C-w>j", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-k>", "<C-w>k", { noremap = true, silent = true })
 vim.keymap.set("n", "<C-l>", "<C-w>l", { noremap = true, silent = true })
+-- Buffers (visibles en la tabline de arriba)
+vim.keymap.set("n", "]b", "<cmd>bnext<CR>", { silent = true, desc = "Next buffer" })
+vim.keymap.set("n", "[b", "<cmd>bprevious<CR>", { silent = true, desc = "Previous buffer" })
+vim.keymap.set("n", "<leader>bn", "<cmd>bnext<CR>", { silent = true, desc = "Next buffer" })
+vim.keymap.set("n", "<leader>bp", "<cmd>bprevious<CR>", { silent = true, desc = "Previous buffer" })
+vim.keymap.set("n", "<leader>bd", "<cmd>bdelete<CR>", { silent = true, desc = "Delete buffer" })
+vim.keymap.set("n", "<leader>bo", "<cmd>%bdelete|edit#|bdelete#<CR>", { silent = true, desc = "Delete other buffers" })
 
 -- ==============================================================================
 -- PLUGINS (MANAGEMENT)
@@ -96,8 +107,17 @@ vim.api.nvim_create_autocmd("PackChanged", {
 			end
 			require("fff.download").download_or_build_binary()
 		end
+		-- molten-nvim is a Python remote plugin: register it after install/update
+		if name == "molten-nvim" and (kind == "install" or kind == "update") then
+			vim.schedule(function()
+				vim.cmd("UpdateRemotePlugins")
+			end)
+		end
 	end,
 })
+
+-- Python host for remote plugins (molten-nvim). Venv with pynvim + jupyter_client
+vim.g.python3_host_prog = home .. "/.local/share/nvim/molten-venv/bin/python"
 
 -- Plugins
 vim.pack.add({
@@ -106,7 +126,7 @@ vim.pack.add({
 	{ src = "https://github.com/Saghen/blink.cmp", version = "v1.6.0" },
 	{ src = "https://github.com/nvim-lualine/lualine.nvim" },
 	{ src = "https://github.com/wakatime/vim-wakatime" },
-	{ src = "https://github.com/ayu-theme/ayu-vim" },
+	{ src = "https://github.com/sainnhe/everforest" },
 	{ src = "https://github.com/mason-org/mason-lspconfig.nvim.git" },
 	{ src = "https://github.com/mason-org/mason.nvim.git" },
 	{ src = "https://github.com/neovim/nvim-lspconfig.git" },
@@ -141,6 +161,10 @@ vim.pack.add({
 	{ src = "https://github.com/nvim-neotest/neotest" },
 	{ src = "https://github.com/fredrikaverpil/neotest-golang" },
 	{ src = "https://github.com/MeanderingProgrammer/render-markdown.nvim" },
+	-- Jupyter notebooks (.ipynb)
+	{ src = "https://github.com/3rd/image.nvim" },
+	{ src = "https://github.com/GCBallesteros/jupytext.nvim" },
+	{ src = "https://github.com/benlubas/molten-nvim" },
 })
 
 -- ==============================================================================
@@ -195,6 +219,10 @@ require("noice").setup({
 	},
 })
 
+-- Historial de notificaciones (noice + nvim-notify)
+vim.keymap.set("n", "<leader>n", "<cmd>Noice history<CR>", { silent = true, desc = "Notification history" })
+vim.keymap.set("n", "<leader>N", "<cmd>Noice dismiss<CR>", { silent = true, desc = "Dismiss notifications" })
+
 -- External configurations
 require("config.autopairs-config")
 -- Lualine setup
@@ -220,3 +248,4 @@ require("config.dap-config")
 require("config.neotest-config")
 require("config.fff-config")
 require("config.render-markdown-config")
+require("config.jupyter-config")

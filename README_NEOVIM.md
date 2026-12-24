@@ -79,6 +79,7 @@ dot_config/nvim/
     ├── neotest-config.lua      # Tests (neotest-golang + gotestsum) <leader>t
     ├── highlight-colors-config.lua # Colores hex/rgb en línea
     ├── render-markdown-config.lua  # Preview de markdown en el buffer <leader>mp
+    ├── jupyter-config.lua      # Notebooks .ipynb (jupytext + molten + image.nvim) <leader>j
     ├── lazydev-config.lua      # API de Neovim para lua_ls
     ├── blink-config.lua        # Autocompletado
     ├── supermaven-config.lua   # Sugerencias con IA
@@ -94,7 +95,7 @@ dot_config/nvim/
     ├── dashboard-config.lua    # Pantalla de inicio (alpha)
     ├── lualine-config.lua      # Barra de estado
     ├── which-key-config.lua    # Grupos de atajos
-    ├── theme-config.lua        # Tema ayu
+    ├── theme-config.lua        # Tema everforest (light/dark automático)
     └── clipboard-config.lua    # Clipboard de macOS
 ```
 
@@ -134,7 +135,7 @@ Gestionados con `vim.pack` (nativo de Neovim 0.12), sin lazy.nvim.
 - **diffview.nvim** - Diffs e historial
 
 ### UI
-- **ayu-vim** - Tema
+- **everforest** - Tema
 - **alpha-nvim** - Dashboard
 - **lualine.nvim** - Barra de estado
 - **which-key.nvim** - Menú de atajos

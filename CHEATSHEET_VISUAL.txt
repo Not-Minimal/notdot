@@ -34,12 +34,12 @@
 │                                                                      │
 │  DEBUG (d)               TESTS (t)              MARKDOWN (m)         │
 │  ├─ db: Breakpoint       ├─ tt: Test cercano    └─ mp: Preview       │
-│  ├─ dc: Iniciar/seguir   ├─ tf: Tests archivo                        │
-│  ├─ dn: Siguiente línea  ├─ ta: Todos                                │
-│  ├─ di/do: Entrar/salir  ├─ td: Depurar test                         │
-│  ├─ de: Evaluar          ├─ ts: Resumen                              │
-│  ├─ du: UI               └─ to: Output                               │
-│  └─ dq: Terminar                                                     │
+│  ├─ dc: Iniciar/seguir   ├─ tf: Tests archivo   JUPYTER (j)          │
+│  ├─ dn: Siguiente línea  ├─ ta: Todos           ├─ ji: Kernel        │
+│  ├─ di/do: Entrar/salir  ├─ td: Depurar test    ├─ jr: Ejec. celda   │
+│  ├─ de: Evaluar          ├─ ts: Resumen         ├─ jn: Ejec. y sig.  │
+│  ├─ du: UI               └─ to: Output          ├─ ja: Ejec. todas   │
+│  └─ dq: Terminar                                └─ jo: Ver salida    │
 │                                                                      │
 └──────────────────────────────────────────────────────────────────────┘
 

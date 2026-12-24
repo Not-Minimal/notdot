@@ -26,7 +26,7 @@ Dotfiles para macOS gestionados con [chezmoi](https://www.chezmoi.io/): Neovim c
 - 🎨 **Colores en línea** - Muestra los colores hex y las clases de Tailwind
 - 📦 **Dashboard propio** - alpha-nvim con accesos rápidos
 - ⌨️ **Atajos organizados** - Menú jerárquico con which-key
-- 🎨 **Tema** - Ayu dark
+- 🎨 **Tema** - Everforest (light/dark automático)
 
 ## 📋 Requisitos
 
@@ -48,7 +48,13 @@ chezmoi init --apply https://github.com/Not-Minimal/notdot.git
 # 2. Instalar herramientas (Neovim, formateadores, CLI, apps)
 brew bundle --file ~/.local/share/chezmoi/Brewfile
 
-# 3. Abrir Neovim: vim.pack instala los plugins y los parsers de treesitter
+# 3. Entorno Python para notebooks Jupyter (molten-nvim + jupytext)
+python3 -m venv ~/.local/share/nvim/molten-venv
+~/.local/share/nvim/molten-venv/bin/pip install pynvim jupyter_client ipykernel nbformat cairosvg pyperclip pillow
+~/.local/share/nvim/molten-venv/bin/python -m ipykernel install --user --name python3
+pipx install jupytext
+
+# 4. Abrir Neovim: vim.pack instala los plugins y los parsers de treesitter
 nvim
 ```
 
@@ -122,6 +128,15 @@ gd             → Ir a definición
 <leader>mp     → Preview en el buffer (on/off)
 ```
 
+### Jupyter (.ipynb)
+```
+<leader>ji     → Iniciar kernel
+<leader>jr     → Ejecutar celda (visual: selección)
+<leader>jn     → Ejecutar celda e ir a la siguiente
+<leader>ja     → Ejecutar todas las celdas
+]j / [j        → Siguiente / anterior celda
+```
+
 ### Edición (mini.ai, mini.surround, treesitter)
 ```
 daf / cif      → Borrar función / cambiar su contenido
@@ -166,7 +181,7 @@ Lista completa en el **[CHEATSHEET](./CHEATSHEET.md)**.
 - [diffview.nvim](https://github.com/sindrets/diffview.nvim) - Diffs e historial
 
 **UI**
-- [ayu-vim](https://github.com/ayu-theme/ayu-vim) - Tema
+- [everforest](https://github.com/sainnhe/everforest) - Tema
 - [alpha-nvim](https://github.com/goolord/alpha-nvim) - Dashboard
 - [lualine.nvim](https://github.com/nvim-lualine/lualine.nvim) - Barra de estado
 - [which-key.nvim](https://github.com/folke/which-key.nvim) - Menú de atajos
@@ -174,6 +189,11 @@ Lista completa en el **[CHEATSHEET](./CHEATSHEET.md)**.
 - [nvim-web-devicons](https://github.com/nvim-tree/nvim-web-devicons) - Iconos
 - [nvim-highlight-colors](https://github.com/brenoprata10/nvim-highlight-colors) - Colores hex/rgb en línea
 - [render-markdown.nvim](https://github.com/MeanderingProgrammer/render-markdown.nvim) - Preview de markdown en el buffer
+
+**Jupyter**
+- [jupytext.nvim](https://github.com/GCBallesteros/jupytext.nvim) - Abre `.ipynb` como Python con celdas `# %%`
+- [molten-nvim](https://github.com/benlubas/molten-nvim) - Ejecuta celdas en un kernel de Jupyter con salida en línea
+- [image.nvim](https://github.com/3rd/image.nvim) - Gráficos e imágenes en Ghostty
 
 **Otros**
 - [herdr-nvim](https://github.com/ChmaraX/herdr-nvim), [vim-wakatime](https://github.com/wakatime/vim-wakatime), [plenary.nvim](https://github.com/nvim-lua/plenary.nvim), [nui.nvim](https://github.com/MunifTanjim/nui.nvim)
@@ -206,6 +226,13 @@ brew bundle --file ~/.local/share/chezmoi/Brewfile   # instala los formateadores
 ```vim
 :ConformInfo
 ```
+
+### Jupyter: "Not an editor command: MoltenInit"
+molten-nvim es un plugin remoto de Python. Revisa que exista el venv del paso 3 de la instalación y registra el plugin:
+```vim
+:UpdateRemotePlugins
+```
+Luego reinicia Neovim. `:checkhealth provider` muestra si encuentra `pynvim`.
 
 ### Go: no hay LSP, formato o depurador
 Mason instala gopls y las herramientas (goimports, gofumpt, golangci-lint, delve, gotestsum) la primera vez que abres Neovim. Revisa el progreso con:

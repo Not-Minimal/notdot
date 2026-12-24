@@ -1,9 +1,15 @@
 -- Theme & Color Scheme Configuration
--- Simple theme setup using ayu colorscheme
+-- Everforest (https://github.com/sainnhe/everforest)
+--
+-- Light/dark automático: no se fija 'background'. Neovim lo detecta desde
+-- la terminal al iniciar (OSC 11) y Ghostty avisa los cambios del sistema
+-- (modo 2031), así que 'background' cambia solo y el colorscheme se recarga.
 
--- Set colorscheme to ayu
-vim.g.ayucolor = "dark"
-vim.cmd.colorscheme("ayu")
+vim.o.termguicolors = true
+vim.g.everforest_background = "medium" -- hard | medium | soft
+vim.g.everforest_better_performance = 1
+vim.g.everforest_enable_italic = 1
 
--- Note: Lualine theme is configured separately in init.lua
--- to avoid conflicts with its own setup
+vim.cmd.colorscheme("everforest")
+
+-- Note: Lualine theme is configured separately in lualine-config.lua

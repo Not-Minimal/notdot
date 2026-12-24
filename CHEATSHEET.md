@@ -16,6 +16,7 @@
 - [Depuración (DAP)](#-depuración-dap)
 - [Tests (neotest)](#-tests-neotest)
 - [Markdown](#-markdown)
+- [Jupyter notebooks](#-jupyter-notebooks)
 - [Autocompletado e IA](#-autocompletado-e-ia)
 - [Formato](#-formato)
 - [Dashboard](#-dashboard)
@@ -178,6 +179,15 @@ Al escribir `<div>` se cierra solo con `</div>`; al renombrar la etiqueta de ape
 | `Ctrl+w` `o` | Cerrar las demás ventanas |
 | `Ctrl+w` `=` | Igualar tamaños |
 | `Ctrl+w` `+` / `-` / `>` / `<` | Ajustar alto / ancho |
+
+### Buffers (tabline de arriba)
+| Comando | Descripción |
+|---------|-------------|
+| `]b` / `[b` (o `<leader>bn` / `<leader>bp`) | Buffer siguiente / anterior |
+| `<leader>n` / `<leader>N` | Historial de notificaciones / descartarlas |
+| `<leader>bd` | Cerrar buffer actual |
+| `<leader>bo` | Cerrar los demás buffers |
+| `:tabnew` / `gt` / `gT` | Nueva tab / siguiente / anterior (aparecen a la derecha) |
 
 ---
 
@@ -356,6 +366,32 @@ render-markdown.nvim muestra títulos, tablas, checkboxes y bloques de código r
 | Comando | Descripción |
 |---------|-------------|
 | `<leader>mp` | Activar / desactivar el preview |
+
+---
+
+## 📓 Jupyter notebooks
+
+Los `.ipynb` se abren como Python con celdas `# %%` (jupytext.nvim) y al guardar se vuelven a escribir como notebook. molten-nvim ejecuta el código en un kernel de Jupyter y muestra la salida bajo cada celda; los gráficos se ven en Ghostty con image.nvim. Al guardar, las salidas también quedan en el `.ipynb`.
+
+| Comando | Descripción |
+|---------|-------------|
+| `<leader>ji` | Iniciar kernel (usa el del notebook o abre un selector) |
+| `<leader>jr` | Ejecutar celda (en visual: la selección) |
+| `<leader>jn` | Ejecutar celda e ir a la siguiente |
+| `<leader>ja` | Ejecutar todas las celdas |
+| `<leader>jl` | Ejecutar línea |
+| `<leader>jR` | Re-ejecutar celda |
+| `<leader>jo` | Abrir / entrar a la salida |
+| `<leader>jh` | Ocultar salida |
+| `<leader>jd` | Borrar salida de la celda |
+| `<leader>jx` | Interrumpir kernel |
+| `<leader>jk` | Reiniciar kernel |
+| `<leader>jI` / `<leader>jE` | Importar / exportar salidas del `.ipynb` |
+| `<leader>jb` | Abrir salida en el navegador |
+| `<leader>jc` / `<leader>jm` | Nueva celda de código / markdown debajo |
+| `]j` / `[j` | Siguiente / anterior celda |
+
+Para usar el entorno de un proyecto como kernel: `pip install ipykernel` en su venv y `python -m ipykernel install --user --name <proyecto>`.
 
 ---
 

@@ -42,6 +42,7 @@ brew "shellcheck"      # Linter de scripts Bash/Zsh
 brew "actionlint"      # Validador de GitHub Actions workflows
 brew "entr"            # Ejecución automática al cambiar archivos
 brew "cocoapods"       # Gestor de dependencias iOS/macOS
+brew "imagemagick"     # Imágenes en Neovim (image.nvim, gráficos de notebooks)
 
 # ------------------------------------------------------------------------------
 # Formateadores (usados por conform.nvim al guardar)

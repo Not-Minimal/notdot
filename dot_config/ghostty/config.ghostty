@@ -2,20 +2,19 @@
 # Migrado desde ~/Library/Application Support/com.mitchellh.ghostty/config.ghostty
 
 # --- Apariencia ---
-theme = light:Catppuccin Latte,dark:Catppuccin Mocha
+theme = light:Everforest Light Med,dark:Everforest Dark Med
 window-theme = system
 font-family = font-fira-mono-nerd-font
 macos-icon = blueprint
 title = Kadev Studio
-window-padding-balance = true
 window-padding-x = 8
-window-padding-y = 6
-selection-background = #dc8a78
-selection-foreground = #eff1f5
+# arriba,abajo: espacio para que la tabline y la statusline de nvim respiren
+window-padding-y = 12,12
+# El padding toma el color de la celda más cercana: la statusline de nvim
+# (abajo) y la tabline (arriba) se ven más altas, como una barra con margen
+window-padding-color = extend
 
 # --- Cursor ---
-cursor-color = #dc8a78
-cursor-text = #eff1f5
 cursor-style = bar
 cursor-style-blink = true
 

@@ -1,19 +1,36 @@
 local lualine = require('lualine')
 
--- Color table for Ayu Dark
-local colors = {
-  bg       = '#0A0E14',
-  fg       = '#B3B1AD',
-  yellow   = '#E6B450',
-  cyan     = '#39BAE6',
-  darkblue = '#0F1419',
-  green    = '#C2D94C',
-  orange   = '#FF8F40',
-  violet   = '#D2A6FF',
-  magenta  = '#F07178',
-  blue     = '#59C2FF',
-  red      = '#FF3333',
-}
+-- Colores tomados de la paleta de Everforest (se adaptan a light/dark)
+local function get_colors()
+  local ok, p = pcall(vim.fn['everforest#get_palette'], vim.g.everforest_background or 'medium', {})
+  if not ok or type(p) ~= 'table' then
+    p = {
+      bg_dim = { '#232a2e' }, fg = { '#d3c6aa' }, yellow = { '#dbbc7f' }, aqua = { '#83c092' },
+      bg0 = { '#2d353b' }, green = { '#a7c080' }, orange = { '#e69875' }, purple = { '#d699b6' },
+      red = { '#e67e80' }, blue = { '#7fbbb3' },
+      bg1 = { '#343f44' }, bg2 = { '#3d484d' }, grey1 = { '#859289' },
+    }
+  end
+  return {
+    bg       = p.bg_dim[1],
+    fg       = p.fg[1],
+    yellow   = p.yellow[1],
+    cyan     = p.aqua[1],
+    darkblue = p.bg0[1],
+    green    = p.green[1],
+    orange   = p.orange[1],
+    violet   = p.purple[1],
+    magenta  = p.red[1],
+    blue     = p.blue[1],
+    red      = p.red[1],
+    bg1      = p.bg1[1],
+    bg2      = p.bg2[1],
+    grey     = p.grey1[1],
+  }
+end
+
+local function setup()
+local colors = get_colors()
 
 local conditions = {
   buffer_not_empty = function()
@@ -61,6 +78,58 @@ local config = {
     lualine_z = {},
     lualine_c = {},
     lualine_x = {},
+  },
+  -- Tabline (arriba): buffers abiertos a la izquierda, tabs a la derecha
+  tabline = {
+    lualine_c = {
+      {
+        function()
+          return '▊'
+        end,
+        color = { fg = colors.blue },
+        padding = { left = 0, right = 1 },
+      },
+      {
+        'buffers',
+        show_filename_only = true,
+        hide_filename_extension = false,
+        show_modified_status = true,
+        mode = 0, -- solo nombre
+        max_length = vim.o.columns * 4 / 5,
+        filetype_names = {
+          NvimTree = 'Explorer',
+          alpha = 'Dashboard',
+          trouble = 'Trouble',
+          aerial = 'Outline',
+        },
+        symbols = { modified = ' ●', alternate_file = '', directory = '' },
+        buffers_color = {
+          active = { fg = colors.fg, bg = colors.bg2, gui = 'bold' },
+          inactive = { fg = colors.grey, bg = colors.bg },
+        },
+        padding = { left = 1, right = 1 },
+      },
+    },
+    lualine_x = {
+      {
+        'tabs',
+        mode = 0, -- solo número de tab
+        cond = function()
+          return vim.fn.tabpagenr('$') > 1
+        end,
+        tabs_color = {
+          active = { fg = colors.bg, bg = colors.green, gui = 'bold' },
+          inactive = { fg = colors.grey, bg = colors.bg1 },
+        },
+      },
+      {
+        function()
+          return '▊'
+        end,
+        color = { fg = colors.blue },
+        padding = { left = 1, right = 0 },
+      },
+    },
   },
 }
 
@@ -128,6 +197,18 @@ ins_left {
   color = { fg = colors.magenta, gui = 'bold' },
 }
 
+ins_left {
+  -- Grabación de macros (con cmdheight=0 no se ve en la línea de comandos)
+  function()
+    local reg = vim.fn.reg_recording()
+    return reg ~= '' and ('󰑋 @' .. reg) or ''
+  end,
+  cond = function()
+    return vim.fn.reg_recording() ~= ''
+  end,
+  color = { fg = colors.orange, gui = 'bold' },
+}
+
 ins_left { 'location' }
 
 ins_left { 'progress', color = { fg = colors.fg, gui = 'bold' } }
@@ -182,7 +263,7 @@ ins_left {
     -- Fallback icon if the language has no specific icon
     return '  ' .. lsp_name
   end,
-  color = { fg = '#ffffff', gui = 'bold' },
+  color = { fg = colors.fg, gui = 'bold' },
 }
 
 -- Add components to right sections
@@ -237,3 +318,22 @@ ins_right {
 
 -- Now don't forget to initialize lualine
 lualine.setup(config)
+end
+
+setup()
+
+-- Refrescar al empezar/terminar de grabar una macro
+vim.api.nvim_create_autocmd({ 'RecordingEnter', 'RecordingLeave' }, {
+  group = vim.api.nvim_create_augroup('LualineRecording', { clear = true }),
+  callback = function()
+    vim.schedule(function()
+      lualine.refresh({ place = { 'statusline' } })
+    end)
+  end,
+})
+
+-- Re-aplicar colores cuando cambia el tema (p. ej. al pasar de light a dark)
+vim.api.nvim_create_autocmd('ColorScheme', {
+  group = vim.api.nvim_create_augroup('LualineEverforest', { clear = true }),
+  callback = setup,
+})
