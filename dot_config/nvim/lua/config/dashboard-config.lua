@@ -28,7 +28,7 @@ local buttons = {
 	dashboard.button("f", "   Find File", "<cmd>lua require('fff').find_files()<CR>"),
 	dashboard.button("r", "   Recent Files", "<cmd>lua require('config.fff-config').recent()<CR>"),
 	dashboard.button("g", "   Live Grep", "<cmd>lua require('fff').live_grep()<CR>"),
-	dashboard.button("b", "   Buffers", "<cmd>lua require('config.fff-config').buffers()<CR>"),
+	dashboard.button("b", "   Buffers", "<cmd>lua require('config.mini-config').buffers()<CR>"),
 	dashboard.button("h", "   Help Tags", "<cmd>lua require('config.fff-config').help()<CR>"),
 	dashboard.button("c", "   Config", "<cmd>lua require('fff').find_files_in_dir(vim.fn.stdpath('config'))<CR>"),
 	dashboard.button("l", "   LSP Info", "<cmd>LspInfo<CR>"),

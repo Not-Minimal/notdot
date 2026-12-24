@@ -95,34 +95,6 @@ require("fff").setup({
 -- Utility pickers (replacing telescope builtins)
 -- ==========================================
 
-local function buffer_picker()
-	local buffers = vim.api.nvim_list_bufs()
-	local items = {}
-	for _, buf in ipairs(buffers) do
-		if vim.api.nvim_buf_is_valid(buf) and vim.bo[buf].buflisted then
-			local name = vim.api.nvim_buf_get_name(buf)
-			if name == "" then
-				name = "[No Name]"
-			end
-			local modified = vim.api.nvim_buf_is_modified(buf) and " ●" or ""
-			table.insert(items, {
-				buf = buf,
-				display = string.format("%3d: %s%s", buf, name, modified),
-			})
-		end
-	end
-	vim.ui.select(items, {
-		prompt = "Buffers",
-		format_item = function(item)
-			return item.display
-		end,
-	}, function(choice)
-		if choice then
-			vim.api.nvim_set_current_buf(choice.buf)
-		end
-	end)
-end
-
 local function diagnostics_list()
 	vim.diagnostic.setloclist()
 	vim.cmd.copen()
@@ -153,7 +125,6 @@ local map = vim.keymap.set
 map("n", "<leader><leader>", function()
 	require("fff").find_files()
 end, { desc = "Find files" })
-map("n", "<leader>fb", buffer_picker, { desc = "Buffers" })
 
 -- Search / Grep (<leader>s)
 map("n", "<leader>sg", function()
@@ -209,7 +180,6 @@ map("n", "<leader>fr", recent_files, { desc = "Recent files" })
 
 -- Expose pickers for the dashboard
 return {
-	buffers = buffer_picker,
 	help = help_search,
 	recent = recent_files,
 }

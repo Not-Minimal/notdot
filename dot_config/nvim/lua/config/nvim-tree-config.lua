@@ -27,6 +27,12 @@ require("nvim-tree").setup({
   renderer = {
     group_empty = true,
   },
+  actions = {
+    open_file = {
+      -- Sin selector A/B: abre siempre en la última ventana que usaste
+      window_picker = { enable = false },
+    },
+  },
   filters = {
     dotfiles = true,
     -- AGREGADO: Evita que nvim-tree procese carpetas pesadas
